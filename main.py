@@ -1,7 +1,6 @@
 import os
 import time
 import asyncio
-import multiprocessing
 from datetime import datetime, timezone
 
 from dotenv import load_dotenv
@@ -18,11 +17,6 @@ from pipeline.groq_filter import filter_all_chunks, synthesize, factcheck
 from pipeline.cache import URLCache, SearchCache
 
 load_dotenv()
-
-try:
-    multiprocessing.set_start_method("spawn", force=True)
-except (RuntimeError, ValueError):
-    pass
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 groq_client = None
